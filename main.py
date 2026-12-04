@@ -47,9 +47,9 @@ def main() -> None:
     validate(SENTENCE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
-    # The grader reads /output as another user: the session umask can
-    # leave the folder 0750, so open it to 0755 explicitly as well.
-    os.chmod(output_dir, 0o755)
+    # NOTE: never chmod output_dir itself — in the grader /output is a
+    # root-owned mount and chmod on it fails EPERM (exit 1). Only the
+    # file inside it gets chmod 0644 below.
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         # One line plus a trailing newline: still a single line of text.
